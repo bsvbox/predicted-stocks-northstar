@@ -7,7 +7,7 @@
 Northstar Equity Desk: a low-exposure US equities momentum bot for the
 five-session predicted.gg stock race, sized for MPPM(gamma=10).
 Long-only SPY/QQQ/AAPL/MSFT/NVDA positions share a 15% gross cap
-(5% per symbol) by 5/20-day Stooq momentum strength, every race order
+(5% per symbol) by 5/20-day Yahoo Finance momentum strength, every race order
 is tagged `mf1.<commit8>.<n>`, and the desk flattens on a -0.30%
 drawdown, locks profit at +0.50%, and goes flat before the deadline.
 The sandbox entrypoint `main.py` only copies `PREDICTED.json` to

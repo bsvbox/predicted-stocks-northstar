@@ -3,7 +3,7 @@
 Paper trading on predicted.gg across five NYSE sessions. Long-only
 SPY/QQQ/AAPL/MSFT/NVDA, gross cap 15% of equity for MPPM(gamma=10),
 every race order tagged mf1.<commit8>.<n>, flatten on drawdown stop,
-profit lock, or before the deadline. Prices from Stooq daily closes
+profit lock, or before the deadline. Prices from Yahoo Finance daily closes
 (predicted.gg serves no quotes). Env: CT_API_KEY, RACE_COMMIT8,
 STATE_FILE, ONCE=1, FLATTEN=1.
 """
@@ -29,11 +29,11 @@ def http_json(url, key=None, payload=None):
     with urlopen(req, timeout=30) as r: return json.loads(r.read().decode())
 
 def closes(sym):
-    url = f"https://stooq.com/q/d/l/?s={sym.lower()}.us&i=d"
-    req = Request(url, headers=UA)
-    with urlopen(req, timeout=30) as r: text = r.read().decode()
-    rows = list(csv.DictReader(io.StringIO(text)))
-    return [float(x["Close"]) for x in rows if x.get("Close") not in (None, "", "N/D")]
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=3mo&interval=1d"
+    doc = http_json(url)
+    result = (doc.get("chart", {}).get("result") or [{}])[0]
+    quote = (result.get("indicators", {}).get("quote") or [{}])[0]
+    return [float(x) for x in quote.get("close", []) if x]
 
 def score(c):
     if len(c) < 25: return 0.0
