@@ -16,6 +16,8 @@ from pathlib import Path
 import shutil
 import sys
 
+STRATEGY = {"symbols": ["SPY", "QQQ", "AAPL", "MSFT", "NVDA"], "gross_cap": 0.15, "per_symbol_cap": 0.05, "drawdown_stop": -0.003, "profit_lock": 0.005}
+
 
 def main() -> int:
     bot_dir = Path(os.environ.get("MAKEFUN_BOT_DIR", "/bot"))
