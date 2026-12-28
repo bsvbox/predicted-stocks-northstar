@@ -1,4 +1,8 @@
-"""Sandbox entrypoint for predicted-stocks-week-01 (program/v1, Python 3.13, stdlib only).
+"""Northstar Equity Desk sandbox entrypoint (authored for predicted-stocks-week-01).
+
+Strategy: long-only SPY/QQQ/AAPL/MSFT/NVDA momentum, 15% gross cap,
+5% per symbol, -0.30% drawdown stop, +0.50% profit lock, mf1 tagging.
+Sandbox entrypoint for predicted-stocks-week-01 (program/v1, Python 3.13, stdlib only).
 
 Copies PREDICTED.json from the repository root (/bot) to /output/PREDICTED.json.
 Live trading runs on your own infrastructure using starter/python/main.py or starter/node/bot.mjs;
